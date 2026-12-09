@@ -59,7 +59,7 @@ const questions = [
 ];
 
 // Здесь картинки распределены по вопросам (начиная с cat2, т.к. cat1 теперь на старте)
-const catImages = ['cat2.jpg', 'cat3.jpg', 'cat4.jpg', 'cat5.jpg', 'cat6.jpg', 'cat1.jpg'];
+const catImages = ['cats2.jpeg', 'cats3.jpeg', 'cats4.jpeg', 'cats5.jpeg', 'cats6.jpeg', 'cats1.jpeg'];
 
 let current = 0;
 const answers = new Array(questions.length).fill(null);
