@@ -12,11 +12,9 @@
   <!-- Стартовый экран -->
   <div class="screen active" id="welcome">
     <div class="welcome">
-      <!-- Один большой котик сверху без круглой рамки -->
       <img src="images/cats1.jpeg" alt="cat" class="welcome-cat-main">
-      
       <h1>Айдарка, помоги мне, очень нужно!!!</h1>
-      <p>Отвечаем на вопросики)))</p>
+      <p>Сейчас будем отвечать на вопросики)))</p>
       <button class="btn-start" id="startBtn">Начать опрос</button>
     </div>
   </div>
@@ -33,12 +31,19 @@
 
   <!-- Результат / отправка -->
   <div class="screen result" id="result">
-    <img src="images/cats7.jpeg" alt="cat" class="result-cat">
-    <h2>Большой рахмет!</h2>
-    <p>Ты просто умничка, ответил на все вопросы Жмякай на кнопочку и ответы прилетят мне) Мур</p>
-    <div class="summary" id="summary"></div>
-    <button class="btn-send" id="sendBtn">Отправить ответы</button>
-    <div id="sendStatus" class="send-status"></div>
+    <!-- Оборачиваем в форму. action - это твоя ссылка из Formspree -->
+    <form id="surveyForm" action="https://formspree.io/f/mgayovon" method="POST">
+      
+      <img src="images/cats7.jpeg" alt="cat" class="result-cat">
+      <h2>Большой рахмет!</h2>
+      <p>Ты просто умничка, жмякай на кнопочку и ответы прилетят мне)Мур</p>
+      
+      <!-- Сюда скрипт будет складывать невидимые поля с ответами -->
+      <div id="hiddenInputs"></div>
+      
+      <div class="summary" id="summary"></div>
+      <button type="submit" class="btn-send" id="sendBtn">Отправить ответы</button>
+    </form>
   </div>
 
 </div>

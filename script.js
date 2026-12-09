@@ -1,5 +1,5 @@
 // ===== НАСТРОЙКА =====
-const FORMSPREE_URL = 'https://formspree.io/f/mgayovon';
+// Ссылка больше не нужна в JS, она теперь в HTML (тег form)
 // =====================
 
 const questions = [
@@ -39,8 +39,6 @@ const questions = [
     'Кино, сериалы, аниме, книги',
     'Готовка, кофе, что-то для дома'
   ]},
-  
-  // --- НОВЫЕ ВОПРОСЫ ПРО ВКУСЫ И РАЗМЕРЫ ---
   { q: 'Какой твой любимый цвет?', a: [
     'Черный / темные оттенки',
     'Белый / светлые оттенки',
@@ -76,8 +74,6 @@ const questions = [
     'Да, что-то для хобби/дома',
     'Нет, доверяю твоему выбору'
   ]},
-  // ---------------------------------------
-
   { q: 'Как ты относишься к сюрпризам?', a: [
     'Обожаю — чем неожиданнее, тем лучше',
     'Лучше подскажу, что хочу — так надёжнее',
@@ -110,8 +106,7 @@ const progress = document.getElementById('progress');
 const nextBtn = document.getElementById('nextBtn');
 const backBtn = document.getElementById('backBtn');
 const startBtn = document.getElementById('startBtn');
-const sendBtn = document.getElementById('sendBtn');
-const sendStatus = document.getElementById('sendStatus');
+const surveyForm = document.getElementById('surveyForm');
 
 function renderQuestion() {
   const q = questions[current];
@@ -173,43 +168,37 @@ function showResult() {
   resultScreen.classList.add('active');
   progress.style.width = '100%';
 
+  // Выводим сводку на экран
   const summary = questions.map((q, i) => {
     const ans = answers[i] !== null ? q.a[answers[i]] : '—';
     return `<div class="row"><div class="q">${q.q}</div><div class="a">${ans}</div></div>`;
   }).join('');
   document.getElementById('summary').innerHTML = summary;
+
+  // Создаем скрытые поля для отправки формы (Formspree их прочитает)
+  const hiddenContainer = document.getElementById('hiddenInputs');
+  hiddenContainer.innerHTML = ''; // Очищаем на всякий случай
+  
+  // Поле для темы письма
+  const subjectInput = document.createElement('input');
+  subjectInput.type = 'hidden';
+  subjectInput.name = '_subject';
+  subjectInput.value = 'Ответы на опрос "Что подарить"';
+  hiddenContainer.appendChild(subjectInput);
+
+  // Поля с ответами
+  questions.forEach((q, i) => {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = `Вопрос ${i + 1}: ${q.q}`;
+    input.value = answers[i] !== null ? q.a[answers[i]] : '—';
+    hiddenContainer.appendChild(input);
+  });
 }
 
-sendBtn.addEventListener('click', async () => {
+// Показываем состояние отправки при нажатии на кнопку
+surveyForm.addEventListener('submit', () => {
+  const sendBtn = document.getElementById('sendBtn');
+  sendBtn.textContent = 'Отправляю...';
   sendBtn.disabled = true;
-  sendStatus.textContent = 'Отправляю...';
-  sendStatus.className = 'send-status';
-
-  const payload = {
-    _subject: 'Ответы на опрос "Что подарить"',
-    date: new Date().toLocaleString('ru-RU')
-  };
-  questions.forEach((q, i) => {
-    payload[`Вопрос ${i + 1}: ${q.q}`] = answers[i] !== null ? q.a[answers[i]] : '—';
-  });
-
-  try {
-    const res = await fetch(FORMSPREE_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    if (res.ok) {
-      sendStatus.textContent = 'Тыкнул, отправилось! Пасиба';
-      sendStatus.className = 'send-status ok';
-      sendBtn.textContent = 'Отправлено';
-    } else {
-      const data = await res.json().catch(() => ({}));
-      throw new Error(data.error || 'Ошибка отправки');
-    }
-  } catch (err) {
-    sendStatus.textContent = 'Не получилось отправить: ' + err.message;
-    sendStatus.className = 'send-status err';
-    sendBtn.disabled = false;
-  }
 });
