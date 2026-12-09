@@ -12,13 +12,11 @@
   <!-- Стартовый экран -->
   <div class="screen active" id="welcome">
     <div class="welcome">
-      <div class="welcome-cats">
-        <img src="images/cats1.jpg" alt="cat" class="welcome-cat">
-        <img src="images/cats6.jpg" alt="cat" class="welcome-cat">
-        <img src="images/cats3.jpg" alt="cat" class="welcome-cat">
-      </div>
+      <!-- Один большой котик сверху без круглой рамки -->
+      <img src="images/cat1.jpeg" alt="cat" class="welcome-cat-main">
+      
       <h1>Айдарка, помоги мне, очень нужно!!!</h1>
-      <p>Я совсем не знаю, что тебе подарить, и не хочу промахнуться. Так что отвечаем на вопросики)))</p>
+      <p>Отвечаем на вопросики)))</p>
       <button class="btn-start" id="startBtn">Начать опрос</button>
     </div>
   </div>
@@ -35,9 +33,9 @@
 
   <!-- Результат / отправка -->
   <div class="screen result" id="result">
-    <img src="images/cats4.jpg" alt="cat" class="result-cat">
-    <h2>Спасибочки!</h2>
-    <p>Ты просто умница, ответил на все вопросы. На кнопочку жмакай — ответы прилетят мне на почту.</p>
+    <img src="images/cat4.jpeg" alt="cat" class="result-cat">
+    <h2>Спасибо, мне всё понятно!</h2>
+    <p>Ты ответил на все вопросы. Нажми кнопку ниже — ответы придут мне на почту, и я выберу тебе классный подарок.</p>
     <div class="summary" id="summary"></div>
     <button class="btn-send" id="sendBtn">Отправить ответы</button>
     <div id="sendStatus" class="send-status"></div>

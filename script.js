@@ -1,5 +1,4 @@
 // ===== НАСТРОЙКА =====
-// Твой endpoint Formspree
 const FORMSPREE_URL = 'https://formspree.io/f/mgayovon';
 // =====================
 
@@ -59,7 +58,8 @@ const questions = [
   ]}
 ];
 
-const catImages = ['cat1.jpg', 'cat2.jpg', 'cat3.jpg', 'cat4.jpg', 'cat5.jpg', 'cat6.jpg'];
+// Здесь картинки распределены по вопросам (начиная с cat2, т.к. cat1 теперь на старте)
+const catImages = ['cat2.jpg', 'cat3.jpg', 'cat4.jpg', 'cat5.jpg', 'cat6.jpg', 'cat1.jpg'];
 
 let current = 0;
 const answers = new Array(questions.length).fill(null);
@@ -142,13 +142,11 @@ function showResult() {
   document.getElementById('summary').innerHTML = summary;
 }
 
-// ===== ОТПРАВКА НА ПОЧТУ ЧЕРЕЗ FORMSPREE =====
 sendBtn.addEventListener('click', async () => {
   sendBtn.disabled = true;
   sendStatus.textContent = 'Отправляю...';
   sendStatus.className = 'send-status';
 
-  // Собираем данные в читаемый вид
   const payload = {
     _subject: 'Ответы на опрос "Что подарить"',
     date: new Date().toLocaleString('ru-RU')

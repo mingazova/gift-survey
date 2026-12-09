@@ -61,16 +61,47 @@ body {
 .screen.active { display: block; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .counter { font-size: 13px; color: var(--muted); margin-bottom: 8px; letter-spacing: .3px; }
-.cat-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+
+/* --- Стили для котиков --- */
+.cat-row { 
+  display: flex; 
+  align-items: flex-start; /* Выравнивание по верхнему краю */
+  gap: 12px; 
+  margin-bottom: 14px; 
+}
 .cat-row img {
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   object-fit: cover;
-  border-radius: 50%;
+  border-radius: 50%; /* В вопросах оставил круглым, как просила */
   border: 2px solid var(--border);
   flex-shrink: 0;
 }
-h2 { font-size: 19px; margin-bottom: 18px; line-height: 1.35; font-weight: 600; }
+h2 { font-size: 19px; margin-bottom: 18px; line-height: 1.35; font-weight: 600; margin-top: 0; }
+
+/* --- Стартовый экран --- */
+.welcome { text-align: center; }
+.welcome-cat-main {
+  width: 160px; /* Размер картинки на старте */
+  height: auto;
+  max-height: 160px;
+  object-fit: cover;
+  margin: 0 auto 20px;
+  display: block;
+  border-radius: 20px; /* Легкое скругление углов вместо круга */
+  animation: bob 2.5s ease-in-out infinite;
+}
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+
+.welcome h1 {
+  font-size: 22px; margin-bottom: 14px; line-height: 1.35; font-weight: 600;
+  background: linear-gradient(90deg, var(--pink-dark), var(--lilac));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.welcome p { color: var(--muted); font-size: 15px; line-height: 1.65; margin-bottom: 24px; }
+.btn-start { width: 100%; padding: 16px; font-size: 16px; }
+
+/* --- Результат --- */
 .options { display: flex; flex-direction: column; gap: 10px; }
 .option {
   padding: 14px 18px;
@@ -109,7 +140,6 @@ button {
   margin-bottom: 16px;
   animation: bob 2.5s ease-in-out infinite;
 }
-@keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
 .result h2 {
   font-size: 23px;
   background: linear-gradient(90deg, var(--pink-dark), var(--lilac));
@@ -124,24 +154,6 @@ button {
 .summary .row:last-child { border-bottom: none; }
 .summary .q { color: var(--muted); font-size: 13px; }
 .summary .a { font-weight: 600; color: var(--text); font-size: 14px; }
-.welcome { text-align: center; }
-.welcome-cats { display: flex; justify-content: center; gap: 8px; margin-bottom: 20px; }
-.welcome-cat {
-  width: 70px; height: 70px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid var(--border);
-  animation: bob 2.5s ease-in-out infinite;
-}
-.welcome-cat:nth-child(2) { animation-delay: .3s; }
-.welcome-cat:nth-child(3) { animation-delay: .6s; }
-.welcome h1 {
-  font-size: 22px; margin-bottom: 14px; line-height: 1.35; font-weight: 600;
-  background: linear-gradient(90deg, var(--pink-dark), var(--lilac));
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-}
-.welcome p { color: var(--muted); font-size: 15px; line-height: 1.65; margin-bottom: 24px; }
-.btn-start { width: 100%; padding: 16px; font-size: 16px; }
 .send-status { margin-top: 16px; font-size: 14px; color: var(--muted); min-height: 20px; }
 .send-status.ok { color: #3fb57a; font-weight: 600; }
 .send-status.err { color: #e85d75; font-weight: 600; }
