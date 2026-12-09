@@ -1,7 +1,4 @@
 // ===== НАСТРОЙКА =====
-// Ссылка больше не нужна в JS, она теперь в HTML (тег form)
-// =====================
-
 const questions = [
   { q: 'Чем ты занимаешься в свободный вечер?', a: [
     'Играю в игры на ПК или консоли',
@@ -101,6 +98,7 @@ const answers = new Array(questions.length).fill(null);
 const welcomeScreen = document.getElementById('welcome');
 const quizScreen = document.getElementById('quiz');
 const resultScreen = document.getElementById('result');
+const thankyouScreen = document.getElementById('thankyou'); // новый экран
 const questionBox = document.getElementById('questionBox');
 const progress = document.getElementById('progress');
 const nextBtn = document.getElementById('nextBtn');
@@ -108,97 +106,104 @@ const backBtn = document.getElementById('backBtn');
 const startBtn = document.getElementById('startBtn');
 const surveyForm = document.getElementById('surveyForm');
 
-function renderQuestion() {
-  const q = questions[current];
-  const total = questions.length;
-  const cat = catImages[current % catImages.length];
-
-  let html = `
-    <div class="counter">Вопрос ${current + 1} из ${total}</div>
-    <div class="cat-row">
-      <img src="images/${cat}" alt="cat">
-      <h2>${q.q}</h2>
-    </div>
-    <div class="options">
-  `;
-  q.a.forEach((text, i) => {
-    const selected = answers[current] === i ? ' selected' : '';
-    html += `<div class="option${selected}" data-index="${i}">${text}</div>`;
-  });
-  html += `</div>`;
-  questionBox.innerHTML = html;
-
-  questionBox.querySelectorAll('.option').forEach(opt => {
-    opt.addEventListener('click', () => {
-      questionBox.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
-      opt.classList.add('selected');
-      answers[current] = parseInt(opt.dataset.index, 10);
-      nextBtn.disabled = false;
-    });
-  });
-
-  progress.style.width = (current / total) * 100 + '%';
-  backBtn.style.display = current === 0 ? 'none' : 'block';
-  nextBtn.textContent = current === total - 1 ? 'Готово' : 'Далее';
-  nextBtn.disabled = answers[current] === null;
-}
-
-nextBtn.addEventListener('click', () => {
-  if (answers[current] === null) return;
-  if (current < questions.length - 1) {
-    current++;
-    renderQuestion();
-  } else {
-    showResult();
-  }
-});
-
-backBtn.addEventListener('click', () => {
-  if (current > 0) { current--; renderQuestion(); }
-});
-
-startBtn.addEventListener('click', () => {
+// --- ПРОВЕРКА: ЕСЛИ ВЕРНУЛИСЬ ПОСЛЕ ОТПРАВКИ ---
+if (window.location.search.includes('success=true')) {
   welcomeScreen.classList.remove('active');
-  quizScreen.classList.add('active');
-  renderQuestion();
-});
-
-function showResult() {
   quizScreen.classList.remove('active');
-  resultScreen.classList.add('active');
-  progress.style.width = '100%';
-
-  // Выводим сводку на экран
-  const summary = questions.map((q, i) => {
-    const ans = answers[i] !== null ? q.a[answers[i]] : '—';
-    return `<div class="row"><div class="q">${q.q}</div><div class="a">${ans}</div></div>`;
-  }).join('');
-  document.getElementById('summary').innerHTML = summary;
-
-  // Создаем скрытые поля для отправки формы (Formspree их прочитает)
-  const hiddenContainer = document.getElementById('hiddenInputs');
-  hiddenContainer.innerHTML = ''; // Очищаем на всякий случай
-  
-  // Поле для темы письма
-  const subjectInput = document.createElement('input');
-  subjectInput.type = 'hidden';
-  subjectInput.name = '_subject';
-  subjectInput.value = 'Ответы на опрос "Что подарить"';
-  hiddenContainer.appendChild(subjectInput);
-
-  // Поля с ответами
-  questions.forEach((q, i) => {
-    const input = document.createElement('input');
-    input.type = 'hidden';
-    input.name = `Вопрос ${i + 1}: ${q.q}`;
-    input.value = answers[i] !== null ? q.a[answers[i]] : '—';
-    hiddenContainer.appendChild(input);
-  });
+  resultScreen.classList.remove('active');
+  thankyouScreen.classList.add('active');
+} else {
+  startSurvey();
 }
 
-// Показываем состояние отправки при нажатии на кнопку
-surveyForm.addEventListener('submit', () => {
-  const sendBtn = document.getElementById('sendBtn');
-  sendBtn.textContent = 'Отправляю...';
-  sendBtn.disabled = true;
-});
+function startSurvey() {
+  function renderQuestion() {
+    const q = questions[current];
+    const total = questions.length;
+    const cat = catImages[current % catImages.length];
+
+    let html = `
+      <div class="counter">Вопрос ${current + 1} из ${total}</div>
+      <div class="cat-row">
+        <img src="images/${cat}" alt="cat">
+        <h2>${q.q}</h2>
+      </div>
+      <div class="options">
+    `;
+    q.a.forEach((text, i) => {
+      const selected = answers[current] === i ? ' selected' : '';
+      html += `<div class="option${selected}" data-index="${i}">${text}</div>`;
+    });
+    html += `</div>`;
+    questionBox.innerHTML = html;
+
+    questionBox.querySelectorAll('.option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        questionBox.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        answers[current] = parseInt(opt.dataset.index, 10);
+        nextBtn.disabled = false;
+      });
+    });
+
+    progress.style.width = (current / total) * 100 + '%';
+    backBtn.style.display = current === 0 ? 'none' : 'block';
+    nextBtn.textContent = current === total - 1 ? 'Готово' : 'Далее';
+    nextBtn.disabled = answers[current] === null;
+  }
+
+  nextBtn.addEventListener('click', () => {
+    if (answers[current] === null) return;
+    if (current < questions.length - 1) {
+      current++;
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  backBtn.addEventListener('click', () => {
+    if (current > 0) { current--; renderQuestion(); }
+  });
+
+  startBtn.addEventListener('click', () => {
+    welcomeScreen.classList.remove('active');
+    quizScreen.classList.add('active');
+    renderQuestion();
+  });
+
+  function showResult() {
+    quizScreen.classList.remove('active');
+    resultScreen.classList.add('active');
+    progress.style.width = '100%';
+
+    const summary = questions.map((q, i) => {
+      const ans = answers[i] !== null ? q.a[answers[i]] : '—';
+      return `<div class="row"><div class="q">${q.q}</div><div class="a">${ans}</div></div>`;
+    }).join('');
+    document.getElementById('summary').innerHTML = summary;
+
+    const hiddenContainer = document.getElementById('hiddenInputs');
+    hiddenContainer.innerHTML = ''; 
+    
+    const subjectInput = document.createElement('input');
+    subjectInput.type = 'hidden';
+    subjectInput.name = '_subject';
+    subjectInput.value = 'Ответы на опрос "Что подарить"';
+    hiddenContainer.appendChild(subjectInput);
+
+    questions.forEach((q, i) => {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = `Вопрос ${i + 1}: ${q.q}`;
+      input.value = answers[i] !== null ? q.a[answers[i]] : '—';
+      hiddenContainer.appendChild(input);
+    });
+  }
+
+  surveyForm.addEventListener('submit', () => {
+    const sendBtn = document.getElementById('sendBtn');
+    sendBtn.textContent = 'Отправляю...';
+    sendBtn.disabled = true;
+  });
+}
