@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Помоги выбрать тебе подарок</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- Стартовый экран -->
+  <div class="screen active" id="welcome">
+    <div class="welcome">
+      <div class="welcome-cats">
+        <img src="images/cats1.jpg" alt="cat" class="welcome-cat">
+        <img src="images/cats6.jpg" alt="cat" class="welcome-cat">
+        <img src="images/cats3.jpg" alt="cat" class="welcome-cat">
+      </div>
+      <h1>Айдарка, помоги мне, очень нужно!!!</h1>
+      <p>Я совсем не знаю, что тебе подарить, и не хочу промахнуться. Так что отвечаем на вопросики)))</p>
+      <button class="btn-start" id="startBtn">Начать опрос</button>
+    </div>
+  </div>
+
+  <!-- Экран вопросов -->
+  <div class="screen" id="quiz">
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <div id="questionBox"></div>
+    <div class="nav">
+      <button class="btn-back" id="backBtn" style="display:none">Назад</button>
+      <button class="btn-next" id="nextBtn" disabled>Далее</button>
+    </div>
+  </div>
+
+  <!-- Результат / отправка -->
+  <div class="screen result" id="result">
+    <img src="images/cats4.jpg" alt="cat" class="result-cat">
+    <h2>Спасибочки!</h2>
+    <p>Ты просто умница, ответил на все вопросы. На кнопочку жмакай — ответы прилетят мне на почту.</p>
+    <div class="summary" id="summary"></div>
+    <button class="btn-send" id="sendBtn">Отправить ответы</button>
+    <div id="sendStatus" class="send-status"></div>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
